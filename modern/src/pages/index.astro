@@ -32,7 +32,7 @@ import { about } from "../data/about";
         </a>
         <a
           href="/login"
-          class="group inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-white/85 hover:border-red-900/90 hover:bg-red-900/20 hover:text-red-100"
+          class="mission-link inline-flex h-10 w-10 items-center justify-center rounded-xl border bg-white/5 focus-visible:outline-offset-4"
           aria-label="Request access"
           title="Request access"
         >
@@ -100,3 +100,40 @@ import { about } from "../data/about";
     </aside>
   </section>
 </BaseLayout>
+
+<style>
+  .mission-link {
+    --mission-neon: 212 255 0;
+    position: relative;
+    border-color: #ef4444;
+  }
+
+  .mission-link:is(:hover, :focus-visible) {
+    background-color: rgb(var(--mission-neon) / 10%);
+  }
+
+  .mission-link::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    box-shadow: 0 0 0 4px rgb(var(--mission-neon) / 10%), 0 0 16px rgb(var(--mission-neon) / 40%);
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  .mission-link:is(:hover, :focus-visible)::after {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .mission-link:not(:hover, :focus-visible)::after {
+      animation: mission-pulse 4s ease-in-out infinite;
+    }
+  }
+
+  @keyframes mission-pulse {
+    0%, 65%, 100% { opacity: 0; }
+    30% { opacity: 1; }
+  }
+</style>
